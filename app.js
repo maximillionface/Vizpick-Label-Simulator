@@ -1,7 +1,7 @@
 "use strict";
 
 const MAX_VALUE = 1023975;
-const INITIAL_VALUE = 916757;
+const INITIAL_VALUE = 0;
 const SVG_NS = "http://www.w3.org/2000/svg";
 const numberInput = document.getElementById("numberInput");
 const inputMessage = document.getElementById("inputMessage");

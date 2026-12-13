@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Encode an inventory ID as two OpenCV ArUco 5x5_1000 markers.">
+  <title>Vizpick Label Simulator</title>
+  <link rel="stylesheet" href="styles.css?v=plain-ids-6">
+  <script src="dictionary.js?v=plain-ids-6" defer></script>
+  <script src="app.js?v=plain-ids-6" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <h1 id="page-title">Vizpick Label Simulator</h1>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <section class="controls-card" aria-label="ID input and label actions">
+          <div class="input-meta"><span class="range-chip">0 — 1023975</span></div>
+          <label class="field-label" for="numberInput">Label ID:</label>
+          <div class="number-field">
+            <input id="numberInput" type="number" min="0" max="1023975" step="1" value="916757" inputmode="numeric" aria-describedby="inputMessage">
+          </div>
+          <p class="field-message" id="inputMessage" aria-live="polite"></p>
+
+          <div class="button-row">
+            <button class="button button-secondary" id="copyButton" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M12.5 6V4.5A1.5 1.5 0 0 0 11 3H5.5A1.5 1.5 0 0 0 4 4.5v8A1.5 1.5 0 0 0 5.5 14H7"></path></svg>
+              Copy ID
+            </button>
+            <button class="button button-primary" id="downloadButton" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v8m0 0 3-3m-3 3-3-3M4 13.5v2A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-2"></path></svg>
+              Download PNG
+            </button>
+          </div>
+          <p class="action-feedback" id="actionFeedback" aria-live="polite"></p>
+        </section>
+
+        <section class="markers-section" aria-labelledby="markers-title">
+          <div class="markers-heading"><h2 id="markers-title">Label preview</h2></div>
+          <div class="output-state" id="outputState" aria-live="polite"></div>
+
+          <div class="label-preview marker-grid" id="markerGrid">
+            <div class="label-heading">
+              <strong class="label-id">ID: <span id="labelId">916757</span></strong>
+            </div>
+            <div class="label-markers">
+              <svg class="aruco-marker" id="markerA" viewBox="0 0 7 7" role="img" aria-label="Label marker A">
+                <rect x="0" y="0" width="7" height="7" fill="#111715"></rect>
+                <g id="markerACells" fill="#ffffff"></g>
+              </svg>
+              <svg class="aruco-marker" id="markerB" viewBox="0 0 7 7" role="img" aria-label="Label marker B">
+                <rect x="0" y="0" width="7" height="7" fill="#111715"></rect>
+                <g id="markerBCells" fill="#ffffff"></g>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>
